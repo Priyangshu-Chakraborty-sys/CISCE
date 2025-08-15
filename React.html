@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CISCE CAREERS - Mock e-Registration Interface</title>
+  <style>
+    :root{--accent:#0b5ed7;--muted:#6b7280;--bg:#f6f7fb}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:var(--bg);color:#111}
+    header{background:white;padding:16px 24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #e6e9ef}
+    .logo{font-weight:700;color:var(--accent)}
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+    .card{background:white;border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(17,24,39,0.06);margin-bottom:18px}
+    .grid{display:grid;gap:12px}
+    .row{display:flex;gap:12px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    select,input,button{padding:10px 12px;border:1px solid #d6d9df;border-radius:8px;font-size:14px}
+    select:focus,input:focus{outline:2px solid rgba(11,94,215,0.12);border-color:var(--accent)}
+    .muted{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);color:white;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,94,215,0.12)}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px;border-bottom:1px solid #eef2f6;text-align:left}
+    .small{font-size:13px}
+    .hint{font-size:13px;color:#4b5563}
+    .hidden{display:none}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:#eef6ff;color:var(--accent);font-weight:600;font-size:13px}
+    .center{display:flex;align-items:center;gap:12px}
+    .upload{border:1px dashed #dfe6f3;padding:8px;border-radius:8px;text-align:center;color:var(--muted)}
+    footer{max-width:1100px;margin:0 auto;padding:12px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CISCE CAREERS — Mock</div>
+    <div style="flex:1"></div>
+    <div class="muted">Logged in as: <strong>Principal (SCHOOL_CODE: 12345)</strong></div>
+  </header>
+
+  <main class="container">
+
+    <!-- Quick nav / breadcrumbs -->
+    <div class="card small">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div class="center">
+          <span class="tag">Dashboard</span>
+          <span style="color:#9aa3b2">/</span>
+          <span class="muted">e-Registration</span>
+        </div>
+        <div class="muted">Session: <strong>2025</strong></div>
+      </div>
+    </div>
+
+    <!-- e-Registration card -->
+    <section class="card">
+      <h3 style="margin:0 0 8px 0">e-Registration — Candidate Entry</h3>
+      <p class="muted" style="margin:0 0 12px 0">Select exam attributes below. The UI below replicates where the "Examination Year" selector and "Re-appear/Improvement" options usually appear.</p>
+
+      <div class="grid">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+          <div>
+            <label>Examination Level</label>
+            <select id="examLevel">
+              <option value="icse">ICSE (Class X)</option>
+              <option value="isc">ISC (Class XII)</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Examination Year</label>
+            <select id="examYear">
+              <!-- dynamic - add current and next year -->
+            </select>
+          </div>
+
+          <div>
+            <label>Candidate Category</label>
+            <select id="candidateCategory">
+              <option value="fresh">Fresh Registration</option>
+              <option value="reappear">Improvement / Compartment / Supplementary (Re-appear)</option>
+            </select>
+          </div>
+
+          <div style="margin-left:auto">
+            <label style="visibility:hidden">placeholder</label>
+            <div class="actions">
+              <button class="btn" id="activateBtn">Activate</button>
+              <button class="btn ghost" id="helpBtn">Help</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="activationNotice" class="hint">Tip: The re-appear module is activated by CISCE for a limited period. Use the <strong>Activate</strong> button to simulate the activation in this mock interface.</div>
+
+      </div>
+    </section>
+
+    <!-- Candidate entry area (only visible when re-appear selected and activated) -->
+    <section id="candidateSection" class="card hidden">
+      <h4 style="margin:0 0 10px 0">Re-appear Candidate List</h4>
+      <p class="muted">Enter candidate details. Use <strong>Add Candidate</strong> to append rows, then <strong>Submit & Pay</strong>.</p>
+
+      <div style="margin:12px 0 18px 0;display:flex;gap:12px;align-items:center">
+        <div>
+          <label>Upload bulk CSV (optional)</label>
+          <div class="upload">Drag & drop CSV or <input id="csvFile" type="file" accept=".csv" style="display:inline-block;margin-left:8px"></div>
+        </div>
+
+        <div>
+          <label>Upload Supporting Document (e.g., ID)</label>
+          <div class="upload">Choose file <input id="suppFile" type="file" style="display:inline-block;margin-left:8px"></div>
+        </div>
+      </div>
+
+      <table id="candidateTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>UID / Index No.</th>
+            <th>Student Name</th>
+            <th>Subjects (comma-separated)</th>
+            <th>Photo</th>
+            <th>Signature</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- rows inserted by JS -->
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn ghost" id="addRow">Add Candidate</button>
+        <button class="btn" id="validateBtn">Validate Entries</button>
+        <button class="btn" id="submitBtn">Submit & Pay</button>
+      </div>
+
+      <div id="status" style="margin-top:12px" class="muted"></div>
+    </section>
+
+    <!-- Confirmation modal (simple emulate) -->
+    <div id="confirm" class="card hidden" style="border-left:4px solid #0b5ed7">
+      <h4 style="margin:0 0 8px 0">Submission Preview</h4>
+      <pre id="preview" style="background:#f3f6fb;padding:12px;border-radius:8px;overflow:auto;max-height:220px;font-size:13px"></pre>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn ghost" id="editBtn">Edit</button>
+        <button class="btn" id="confirmSubmit">Confirm & Pay</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    This is a mock interface for training/demo purposes only — not the real CISCE portal.
+  </footer>
+
+  <script>
+    // populate year dropdown with current + next year
+    (function(){
+      const yearSelect = document.getElementById('examYear');
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      for(let y = currentYear; y <= currentYear+1; y++){
+        const opt = document.createElement('option'); opt.value = y; opt.textContent = y; yearSelect.appendChild(opt);
+      }
+    })();
+
+    // simple activation emulation
+    const activateBtn = document.getElementById('activateBtn');
+    const candidateSection = document.getElementById('candidateSection');
+    const candidateCategory = document.getElementById('candidateCategory');
+    const activationNotice = document.getElementById('activationNotice');
+
+    let activated = false;
+    activateBtn.addEventListener('click', ()=>{
+      // show/hide depending on category
+      if(candidateCategory.value === 'reappear'){
+        activated = !activated;
+        candidateSection.classList.toggle('hidden', !activated);
+        activationNotice.textContent = activated? 'Re-appear module activated (mock).' : 'Re-appear module is inactive.';
+        activateBtn.textContent = activated? 'Deactivate' : 'Activate';
+      } else {
+        alert('Select Candidate Category = "Improvement / Re-appear" to activate this module.');
+      }
+    });
+
+    // when user switches category, hide candidate section
+    candidateCategory.addEventListener('change', ()=>{
+      if(candidateCategory.value !== 'reappear'){
+        candidateSection.classList.add('hidden'); activated=false; activateBtn.textContent='Activate'; activationNotice.textContent='Tip: The re-appear module is activated by CISCE for a limited period.';
+      }
+    });
+
+    // candidate table logic
+    const tbody = document.querySelector('#candidateTable tbody');
+    const addRowBtn = document.getElementById('addRow');
+    const validateBtn = document.getElementById('validateBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const status = document.getElementById('status');
+    const confirmBox = document.getElementById('confirm');
+    const preview = document.getElementById('preview');
+    const confirmSubmit = document.getElementById('confirmSubmit');
+    const editBtn = document.getElementById('editBtn');
+
+    function addRow(data){
+      const row = document.createElement('tr');
+      const idx = tbody.children.length + 1;
+      row.innerHTML = `
+        <td>${idx}</td>
+        <td><input placeholder="UID / Index" class="small uid" value="${data?.uid||''}"></td>
+        <td><input placeholder="Student Full Name" class="small name" value="${data?.name||''}"></td>
+        <td><input placeholder="Subjects e.g. Math,Physics" class="small subjects" value="${data?.subjects||''}"></td>
+        <td><input type="file" class="small photo" accept="image/*"></td>
+        <td><input type="file" class="small sign" accept="image/*"></td>
+        <td><button class="btn ghost remove">Remove</button></td>
+      `;
+      tbody.appendChild(row);
+      row.querySelector('.remove').addEventListener('click', ()=>{ row.remove(); refreshIndices(); });
+    }
+
+    function refreshIndices(){
+      Array.from(tbody.children).forEach((r,i)=> r.children[0].textContent = i+1);
+    }
+
+    addRowBtn.addEventListener('click', ()=> addRow());
+
+    validateBtn.addEventListener('click', ()=>{
+      const rows = Array.from(tbody.children);
+      if(rows.length===0){ status.textContent='No candidates added.'; return; }
+      const problems = [];
+      rows.forEach((r,i)=>{
+        const uid = r.querySelector('.uid').value.trim();
+        const name = r.querySelector('.name').value.trim();
+        const subs = r.querySelector('.subjects').value.trim();
+        if(!uid) problems.push(`Row ${i+1}: Missing UID`);
+        if(!name) problems.push(`Row ${i+1}: Missing Name`);
+        if(!subs) problems.push(`Row ${i+1}: Missing Subjects`);
+      });
+      status.textContent = problems.length? 'Validation errors:\n' + problems.join('; ') : 'All entries validated. Ready to submit.';
+    });
+
+    submitBtn.addEventListener('click', ()=>{
+      const rows = Array.from(tbody.children);
+      if(rows.length===0){ status.textContent='Add at least one candidate before submitting.'; return; }
+      // collect data
+      const payload = rows.map((r)=>({ uid: r.querySelector('.uid').value.trim(), name: r.querySelector('.name').value.trim(), subjects: r.querySelector('.subjects').value.trim() }));
+      // show preview
+      preview.textContent = JSON.stringify({examLevel:document.getElementById('examLevel').value, examYear:document.getElementById('examYear').value, category:document.getElementById('candidateCategory').value, candidates:payload}, null, 2);
+      confirmBox.classList.remove('hidden');
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    });
+
+    confirmSubmit.addEventListener('click', ()=>{
+      // emulate payment + confirmation
+      confirmBox.classList.add('hidden');
+      tbody.innerHTML = '';
+      status.textContent = 'Submission successful. Payment processed (mock). Please save the acknowledgement from your real portal after actual submission.';
+    });
+
+    editBtn.addEventListener('click', ()=>{ confirmBox.classList.add('hidden'); });
+
+    // CSV upload simple parser (very basic - just for demo)
+    document.getElementById('csvFile').addEventListener('change', (ev)=>{
+      const file = ev.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        const text = e.target.result; const lines = text.split('\n').map(l=>l.trim()).filter(Boolean);
+        // expect: UID,Name,Subjects
+        lines.forEach((ln)=>{ const parts = ln.split(',').map(p=>p.trim()); addRow({uid:parts[0]||'', name:parts[1]||'', subjects:parts.slice(2).join(',')}); });
+      }
+      reader.readAsText(file);
+    });
+
+  </script>
+</body>
+</html>
